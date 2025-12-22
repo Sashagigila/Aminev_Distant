@@ -10,9 +10,13 @@ class UserMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || !auth()->user()->isAdmin()) {
-            abort(403, 'Доступ запрещен');
+        if (!auth()->check()) {
+            return redirect('/login');
         }
+        if (auth()->user()->isAdmin()) {
+            abort(403, 'Администраторам доступ запрещен. Используйте админ-панель.');
+        }
+
         return $next($request);
     }
 }
