@@ -10,6 +10,7 @@ class Order extends Model
         'date',
         'time',
         'type',
+        'quantity',
         'payment',
         'address',
         'status_id',
